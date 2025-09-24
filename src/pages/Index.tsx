@@ -1,28 +1,32 @@
-import { ChatWidget } from "@/components/chat/chat-widget";
+"use client"; // <-- Add this at the very top of the file
 
-const Index = () => {
+import React from 'react';
+import { ChatWidget } from '@/components/chat/chat-widget';
+
+export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-surface">
-      {/* Hero Section */}
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center max-w-2xl mx-auto px-6">
-          <h1 className="mb-6 text-5xl font-bold text-chat-text">
-            Welcome to 
-            <span className="bg-gradient-primary bg-clip-text text-transparent"> EduChat</span>
-          </h1>
-          <p className="text-xl text-chat-text-light mb-8 leading-relaxed">
-            Your intelligent educational assistant is here to help. Get instant answers to your academic questions, study guidance, and learning support.
-          </p>
-          <div className="text-sm text-chat-text-light">
-            💬 Click the chat button in the bottom right to get started!
-          </div>
-        </div>
-      </div>
+    <>
+     
+      {/* styled-jsx now works because this is a Client Component */}
+      <style jsx global>{`
+        body {
+          margin: 0;
+          padding: 0;
+          overflow: hidden; // Hides scrollbars from the main page
+        }
+      `}</style>
 
-      {/* Chat Widget */}
+      <iframe
+        src="/legacy.html"
+        style={{
+          width: '100vw',    // 100% of viewport width
+          height: '100vh',   // 100% of viewport height
+          border: 'none'     // No ugly border
+        }}
+        title="Legacy Homepage"
+      />
+
       <ChatWidget />
-    </div>
+    </>
   );
-};
-
-export default Index;
+}
